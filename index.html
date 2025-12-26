@@ -3,206 +3,381 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jarif Photography | Capturing Moments</title>
+    <title>Jarif | Frenzy Storyteller</title>
     
     <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet" type="text/css" />
     <script src="https://cdn.tailwindcss.com"></script>
     
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-    
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
-        body {
-            font-family: 'Poppins', sans-serif;
+        html {
+            scroll-behavior: smooth;
         }
-        h1, h2, .logo-font {
-            font-family: 'Cinzel', serif;
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            overflow-x: hidden;
         }
-        .gallery-img {
-            transition: transform 0.4s ease, filter 0.4s ease;
+        h1, h2, .logo-font { 
+            font-family: 'Cinzel', serif; 
         }
-        .gallery-img:hover {
-            transform: scale(1.02);
-            filter: brightness(1.1);
-            cursor: pointer;
+
+        /* --- Smart Finishing: Custom Selection Color --- */
+        ::selection {
+            background-color: #fbbf24; /* Warning/Gold color */
+            color: black;
+        }
+
+        /* --- Smart Finishing: Custom Scrollbar --- */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1a1a; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #fbbf24; 
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d97706; 
+        }
+        
+        /* Image Hover Effects */
+        .gallery-img { 
+            transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.5s ease; 
+        }
+        .gallery-img:hover { 
+            transform: scale(1.05); 
+            filter: brightness(1.15); 
+            cursor: pointer; 
+        }
+
+        /* Scroll Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Back to Top Button */
+        #backToTop {
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+        }
+        #backToTop.show {
+            opacity: 1;
+            visibility: visible;
         }
     </style>
 </head>
-<body>
+<body class="bg-base-100 text-base-content relative">
 
-    <div class="navbar bg-base-100/90 fixed top-0 z-50 backdrop-blur-md border-b border-white/10">
+    <div class="navbar bg-base-100/80 fixed top-0 z-50 backdrop-blur-md border-b border-white/5 transition-all duration-300">
         <div class="navbar-start">
             <div class="dropdown">
-                <div tabindex="0" role="button" class="btn btn-ghost lg:hidden">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h8m-8 6h16" /></svg>
+                <div tabindex="0" role="button" class="btn btn-ghost lg:hidden text-warning">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h8m-8 6h16" /></svg>
                 </div>
-                <ul tabindex="0" class="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-base-100 rounded-box w-52">
+                <ul tabindex="0" class="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow-2xl bg-black rounded-box w-52 border border-warning/20">
                     <li><a href="#home">Home</a></li>
                     <li><a href="#about">About</a></li>
+                    <li><a href="#experience">Experience</a></li>
                     <li><a href="#portfolio">Portfolio</a></li>
                     <li><a href="#contact">Contact</a></li>
                 </ul>
             </div>
-            <a class="btn btn-ghost text-2xl logo-font text-gold">JARIF'S LENS</a>
+            <a class="btn btn-ghost text-xl md:text-3xl logo-font text-warning tracking-widest">JARIF'S LENS</a>
         </div>
         <div class="navbar-center hidden lg:flex">
-            <ul class="menu menu-horizontal px-1 font-semibold">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About Me</a></li>
-                <li><a href="#portfolio">Portfolio</a></li>
-                <li><a href="#contact">Contact</a></li>
+            <ul class="menu menu-horizontal px-1 font-semibold text-gray-300">
+                <li><a href="#home" class="hover:text-warning transition">Home</a></li>
+                <li><a href="#about" class="hover:text-warning transition">About</a></li>
+                <li><a href="#experience" class="hover:text-warning transition">Experience</a></li>
+                <li><a href="#portfolio" class="hover:text-warning transition">Portfolio</a></li>
+                <li><a href="#contact" class="hover:text-warning transition">Contact</a></li>
             </ul>
         </div>
         <div class="navbar-end">
-            <a href="#contact" class="btn btn-outline btn-warning btn-sm">Book Now</a>
+            <a href="https://www.linkedin.com/in/mohammed-motammim-hossain-jarif" target="_blank" class="btn btn-outline btn-warning btn-sm rounded-full px-6 hover:scale-105 transition-transform"><i class="fab fa-linkedin"></i> Connect</a>
         </div>
     </div>
 
-    <div id="home" class="hero min-h-screen" style="background-image: url('https://images.unsplash.com/photo-1452587925148-ce544e77e70d?q=80&w=1920&auto=format&fit=crop');">
-        <div class="hero-overlay bg-opacity-70"></div>
-        <div class="hero-content text-center text-neutral-content">
-            <div class="max-w-3xl animate-pulse-slow">
-                <h1 class="mb-5 text-5xl md:text-7xl font-bold text-white">Through The Lens</h1>
-                <p class="mb-5 text-xl text-gray-200">
-                    Capturing the essence of life, one frame at a time.
+    <div id="home" class="hero min-h-screen bg-fixed relative" style="background-image: url('photo/7e754900-6b23-48db-a90e-869c9a6c9362.jpeg'); background-size: cover; background-position: center;">
+        <div class="hero-overlay bg-black/60"></div>
+        <div class="hero-content text-center text-neutral-content relative z-10">
+            <div class="max-w-4xl reveal active">
+                <h1 class="mb-5 text-4xl md:text-6xl lg:text-7xl font-bold text-white drop-shadow-lg leading-tight">
+                    Frenzy Storyteller
+                </h1>
+                <p class="mb-6 text-lg md:text-2xl text-gray-200 font-light tracking-wide">
+                    Video Editor <span class="text-warning mx-2">•</span> Content Creator <span class="text-warning mx-2">•</span> Photographer
                 </p>
-                <div class="divider divider-warning w-1/2 mx-auto"></div>
-                <h2 class="text-3xl font-semibold text-yellow-500">Mohammed Motammim Hossain Jarif</h2>
-                <p class="mt-2 text-sm tracking-widest uppercase">Professional Photographer</p>
-                <a href="#portfolio" class="btn btn-warning mt-6">View My Work</a>
+                <div class="divider divider-warning w-24 mx-auto my-6"></div>
+                <h2 class="text-xl md:text-3xl font-semibold text-yellow-500 uppercase tracking-[0.2em] mb-8">
+                    Mohammed Motammim Hossain Jarif
+                </h2>
+                <a href="#portfolio" class="btn btn-warning btn-lg rounded-full px-8 shadow-lg shadow-warning/20 hover:shadow-warning/40 transition-all border-none text-black font-bold">
+                    View My Work
+                </a>
             </div>
         </div>
     </div>
 
-    <section id="about" class="py-20 bg-base-200">
-        <div class="container mx-auto px-4">
-            <div class="flex flex-col lg:flex-row items-center gap-10">
-                <div class="lg:w-1/2 relative">
-                    <img src="https://images.unsplash.com/photo-1554048612-387768052bf7?q=80&w=800&auto=format&fit=crop" class="w-full rounded-lg shadow-2xl border-4 border-warning/20" alt="Jarif Profile">
-                    <div class="absolute -bottom-5 -right-5 bg-warning text-black p-4 rounded-lg shadow-lg font-bold">
-                        Photographer & <br> Visual Artist
+    <section id="about" class="py-24 bg-base-200 overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+                <div class="lg:w-1/3 relative reveal">
+                    <div class="relative rounded-2xl overflow-hidden border-2 border-warning/30 shadow-2xl group">
+                        <div class="absolute inset-0 bg-warning/10 group-hover:bg-transparent transition duration-500 z-10"></div>
+                        <img src="photo/dp.jpg" class="w-full h-auto object-cover transform group-hover:scale-105 transition duration-700" alt="Jarif Profile">
+                    </div>
+                    <div class="absolute -bottom-6 -right-6 bg-warning text-black p-4 rounded-xl shadow-xl z-20 hidden md:block">
+                        <p class="font-bold text-lg leading-tight">Visual <br> Artist</p>
                     </div>
                 </div>
-                <div class="lg:w-1/2 space-y-6">
-                    <h2 class="text-4xl font-bold mb-4 border-l-4 border-warning pl-4">Who Am I?</h2>
-                    <p class="text-lg text-gray-400">
-                        Hello! I am <span class="text-white font-bold">Mohammad Mutammim Hossain Jarif</span>. Photography isn't just my hobby; it's how I see the world. I specialize in freezing moments that tell a story.
-                    </p>
+
+                <div class="lg:w-2/3 space-y-8 reveal">
+                    <div>
+                        <h2 class="text-4xl md:text-5xl font-bold mb-6 border-l-4 border-warning pl-6 text-white">About Me</h2>
+                        <p class="text-lg text-gray-300 leading-relaxed">
+                            I am a passionate individual pursuing a <span class="text-warning font-semibold">BBA in Marketing</span> with a deep love for technology, photography, and videography. I enjoy exploring new ideas, building connections with diverse people, and am an avid traveler and lifelong learner.
+                        </p>
+                    </div>
                     
-                    <div class="card bg-base-100 shadow-xl border border-gray-700">
-                        <div class="card-body">
-                            <h3 class="card-title text-warning"><i class="fas fa-graduation-cap"></i> Education</h3>
-                            <ul class="steps steps-vertical text-sm">
-                                <li class="step step-warning" data-content="🎓">
-                                    <div class="text-left ml-2">
-                                        <strong class="text-white block">University of Chittagong</strong>
-                                        <span class="text-gray-500">Studying BBA (Current)</span>
-                                    </div>
-                                </li>
-                                <li class="step step-warning" data-content="🏫">
-                                    <div class="text-left ml-2">
-                                        <strong class="text-white block">Hazi Mohammad Mohsin College</strong>
-                                        <span class="text-gray-500">Higher Secondary</span>
-                                    </div>
-                                </li>
-                                <li class="step step-warning" data-content="🎒">
-                                    <div class="text-left ml-2">
-                                        <strong class="text-white block">Chattogram Cantonment Board High School</strong>
-                                        <span class="text-gray-500">Secondary School</span>
-                                    </div>
-                                </li>
-                            </ul>
+                    <div>
+                        <h3 class="text-xl font-semibold text-white mb-3">Core Competencies</h3>
+                        <div class="flex flex-wrap gap-3">
+                            <span class="badge badge-warning badge-lg p-4 text-black font-semibold">Videography</span>
+                            <span class="badge badge-outline badge-lg p-4 text-warning">Video Editing</span>
+                            <span class="badge badge-outline badge-lg p-4 text-warning">Problem Solving</span>
+                            <span class="badge badge-outline badge-lg p-4 text-warning">Time Management</span>
+                            <span class="badge badge-outline badge-lg p-4 text-warning">Marketing</span>
                         </div>
                     </div>
+
+                    <div class="bg-base-100 p-6 rounded-2xl border border-white/5 shadow-xl">
+                        <h3 class="text-2xl font-bold text-warning mb-4 flex items-center gap-2"><i class="fas fa-graduation-cap"></i> Education</h3>
+                        <ul class="steps steps-vertical w-full">
+                            <li class="step step-warning" data-content="🎓">
+                                <div class="text-left ml-4 mb-4">
+                                    <strong class="text-white text-lg block">University of Chittagong</strong>
+                                    <span class="text-gray-400">BBA in Marketing (2023 - Present)</span>
+                                </div>
+                            </li>
+                            <li class="step step-warning" data-content="🏫">
+                                <div class="text-left ml-4 mb-4">
+                                    <strong class="text-white text-lg block">Govt. Hazi Muhammad Mohsin College</strong>
+                                    <span class="text-gray-400">HSC (Business Studies) | 2020-2022</span>
+                                </div>
+                            </li>
+                            <li class="step step-warning" data-content="🎒">
+                                <div class="text-left ml-4">
+                                    <strong class="text-white text-lg block">Chattogram Cantonment Board High School</strong>
+                                    <span class="text-gray-400">SSC | 2020</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="portfolio" class="py-20 bg-base-100">
+    <section id="experience" class="py-24 bg-base-300 relative">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-warning/5 rounded-full blur-3xl"></div>
+        
         <div class="container mx-auto px-4">
-            <div class="text-center mb-12">
-                <h2 class="text-4xl font-bold">My Masterpieces</h2>
-                <p class="text-gray-500 mt-2">Click on image to view full screen</p>
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-16 text-white reveal">Professional Experience</h2>
+            
+            <ul class="timeline timeline-snap-icon max-md:timeline-compact timeline-vertical reveal">
+                <li>
+                    <div class="timeline-middle">
+                        <div class="w-10 h-10 bg-warning rounded-full flex items-center justify-center text-black shadow-lg shadow-warning/50">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                    </div>
+                    <div class="timeline-start md:text-end mb-10 md:pr-10 bg-base-100 p-6 rounded-xl border border-white/5 shadow-lg w-full md:w-auto">
+                        <time class="font-mono italic text-warning text-sm">Oct 2025 - Present</time>
+                        <div class="text-xl font-black text-white mt-1">Video Editor & Content Creator (Intern)</div>
+                        <div class="text-gray-300 font-bold mb-2">TanAinent Global UK LTD</div>
+                        <p class="text-sm text-gray-400 leading-relaxed">Remote Internship in the Marketing Department.</p>
+                    </div>
+                    <hr class="bg-warning/50"/>
+                </li>
+                <li>
+                    <hr class="bg-warning/50"/>
+                    <div class="timeline-middle">
+                        <div class="w-10 h-10 bg-base-100 border-2 border-warning rounded-full flex items-center justify-center text-warning shadow-lg">
+                            <i class="fas fa-camera"></i>
+                        </div>
+                    </div>
+                    <div class="timeline-end mb-10 md:pl-10 bg-base-100 p-6 rounded-xl border border-white/5 shadow-lg w-full md:w-auto">
+                        <time class="font-mono italic text-warning text-sm">2024 - 2025</time>
+                        <div class="text-xl font-black text-white mt-1">Coordinator | Photography</div>
+                        <div class="text-gray-300 font-bold mb-2">Hult Prize at University of Chittagong</div>
+                        <p class="text-sm text-gray-400 leading-relaxed">Spearheaded visual storytelling and media content creation for social entrepreneurship competition.</p>
+                    </div>
+                    <hr class="bg-warning/50"/>
+                </li>
+                <li>
+                    <hr class="bg-warning/50"/>
+                    <div class="timeline-middle">
+                        <div class="w-10 h-10 bg-base-100 border-2 border-warning rounded-full flex items-center justify-center text-warning shadow-lg">
+                            <i class="fas fa-users"></i>
+                        </div>
+                    </div>
+                    <div class="timeline-start md:text-end mb-10 md:pr-10 bg-base-100 p-6 rounded-xl border border-white/5 shadow-lg w-full md:w-auto">
+                        <time class="font-mono italic text-warning text-sm">2023 - Present</time>
+                        <div class="text-xl font-black text-white mt-1">Associate Member</div>
+                        <div class="text-gray-300 font-bold mb-2">Marketing Society for Leadership Proliferation</div>
+                        <p class="text-sm text-gray-400 leading-relaxed">Contributing to marketing initiatives and leadership programs.</p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="portfolio" class="py-24 bg-black">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl md:text-5xl font-bold text-white">My Masterpieces</h2>
+                <div class="h-1 w-24 bg-warning mx-auto mt-4 rounded-full"></div>
+                <p class="text-gray-400 mt-4">Click on any image to view full screen</p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                <div class="relative group overflow-hidden rounded-lg h-72">
-                    <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=800&auto=format&fit=crop" alt="Landscape" class="gallery-img w-full h-full object-cover" onclick="openModal(this)">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+                <div class="relative group overflow-hidden rounded-xl h-80 border border-white/10 shadow-lg">
+                    <img src="photo/1.jpeg" loading="lazy" alt="Work 1" class="gallery-img w-full h-full object-cover" onclick="openModal(this)">
                 </div>
-                <div class="relative group overflow-hidden rounded-lg h-72">
-                    <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?q=80&w=800&auto=format&fit=crop" alt="Nature" class="gallery-img w-full h-full object-cover" onclick="openModal(this)">
+                <div class="relative group overflow-hidden rounded-xl h-80 border border-white/10 shadow-lg">
+                    <img src="photo/2.jpeg" loading="lazy" alt="Work 2" class="gallery-img w-full h-full object-cover" onclick="openModal(this)">
                 </div>
-                <div class="relative group overflow-hidden rounded-lg h-72">
-                    <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=800&auto=format&fit=crop" alt="Portrait" class="gallery-img w-full h-full object-cover" onclick="openModal(this)">
+                <div class="relative group overflow-hidden rounded-xl h-80 border border-white/10 shadow-lg">
+                    <img src="photo/3.jpeg" loading="lazy" alt="Work 3" class="gallery-img w-full h-full object-cover" onclick="openModal(this)">
                 </div>
-                <div class="relative group overflow-hidden rounded-lg h-72">
-                    <img src="https://images.unsplash.com/photo-1500634245200-e5245c7574ef?q=80&w=800&auto=format&fit=crop" alt="Portrait" class="gallery-img w-full h-full object-cover" onclick="openModal(this)">
+                <div class="relative group overflow-hidden rounded-xl h-80 border border-white/10 shadow-lg">
+                    <img src="photo/4.jpeg" loading="lazy" alt="Work 4" class="gallery-img w-full h-full object-cover" onclick="openModal(this)">
                 </div>
-                <div class="relative group overflow-hidden rounded-lg h-72">
-                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800&auto=format&fit=crop" alt="Fashion" class="gallery-img w-full h-full object-cover" onclick="openModal(this)">
+                <div class="relative group overflow-hidden rounded-xl h-80 border border-white/10 shadow-lg">
+                    <img src="photo/5.jpeg" loading="lazy" alt="Work 5" class="gallery-img w-full h-full object-cover" onclick="openModal(this)">
                 </div>
-                <div class="relative group overflow-hidden rounded-lg h-72">
-                    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=800&auto=format&fit=crop" alt="Scenery" class="gallery-img w-full h-full object-cover" onclick="openModal(this)">
+                <div class="relative group overflow-hidden rounded-xl h-80 border border-white/10 shadow-lg">
+                    <img src="photo/6.jpeg" loading="lazy" alt="Work 6" class="gallery-img w-full h-full object-cover" onclick="openModal(this)">
+                </div>
+                <div class="relative group overflow-hidden rounded-xl h-80 border border-white/10 shadow-lg">
+                    <img src="photo/7.jpeg" loading="lazy" alt="Work 7" class="gallery-img w-full h-full object-cover" onclick="openModal(this)">
+                </div>
+                <div class="relative group overflow-hidden rounded-xl h-80 border border-white/10 shadow-lg">
+                    <img src="photo/8.jpeg" loading="lazy" alt="Work 8" class="gallery-img w-full h-full object-cover" onclick="openModal(this)">
+                </div>
+                <div class="relative group overflow-hidden rounded-xl h-80 border border-white/10 shadow-lg">
+                    <img src="photo/9.jpeg" loading="lazy" alt="Work 9" class="gallery-img w-full h-full object-cover" onclick="openModal(this)">
+                </div>
+                <div class="relative group overflow-hidden rounded-xl h-80 border border-white/10 shadow-lg">
+                    <img src="photo/10.jpeg" loading="lazy" alt="Work 10" class="gallery-img w-full h-full object-cover" onclick="openModal(this)">
+                </div>
+                <div class="relative group overflow-hidden rounded-xl h-80 border border-white/10 shadow-lg">
+                    <img src="photo/11.jpeg" loading="lazy" alt="Work 11" class="gallery-img w-full h-full object-cover" onclick="openModal(this)">
+                </div>
+                <div class="relative group overflow-hidden rounded-xl h-80 border border-white/10 shadow-lg">
+                    <img src="photo/12.jpeg" loading="lazy" alt="Work 12" class="gallery-img w-full h-full object-cover" onclick="openModal(this)">
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="py-16 bg-warning text-black">
-        <div class="container mx-auto text-center">
-            <div class="stats shadow bg-transparent w-full lg:w-3/4 mx-auto overflow-hidden">
-                <div class="stat place-items-center">
-                    <div class="stat-title text-black font-bold">Years Experience</div>
-                    <div class="stat-value">3+</div>
-                    <div class="stat-desc text-black/70">Learning & Growing</div>
+    <section class="py-16 bg-gradient-to-r from-yellow-500 to-amber-600 text-black shadow-inner">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center divide-y md:divide-y-0 md:divide-x divide-black/10">
+                <div class="p-4 reveal">
+                    <div class="text-5xl font-extrabold mb-2">3+ Yrs</div>
+                    <div class="text-xl font-bold uppercase tracking-wide opacity-80">Experience</div>
+                    <div class="text-sm opacity-70 mt-1">Photography & Video</div>
                 </div>
-                <div class="stat place-items-center">
-                    <div class="stat-title text-black font-bold">Happy Clients</div>
-                    <div class="stat-value">50+</div>
-                    <div class="stat-desc text-black/70">Local & Events</div>
+                <div class="p-4 reveal">
+                    <div class="text-5xl font-extrabold mb-2">50+</div>
+                    <div class="text-xl font-bold uppercase tracking-wide opacity-80">Happy Clients</div>
+                    <div class="text-sm opacity-70 mt-1">Local & Events</div>
                 </div>
-                <div class="stat place-items-center">
-                    <div class="stat-title text-black font-bold">Shots Taken</div>
-                    <div class="stat-value">5k+</div>
-                    <div class="stat-desc text-black/70">Captured Moments</div>
+                <div class="p-4 reveal">
+                    <div class="text-5xl font-extrabold mb-2">5k+</div>
+                    <div class="text-xl font-bold uppercase tracking-wide opacity-80">Shots Taken</div>
+                    <div class="text-sm opacity-70 mt-1">Captured Moments</div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="contact" class="py-20 bg-neutral text-neutral-content">
-        <div class="container mx-auto px-4 text-center">
-            <h2 class="text-3xl font-bold mb-8">Let's Work Together</h2>
-            <div class="flex flex-col md:flex-row justify-center gap-6">
-                <a href="#" class="btn btn-outline btn-warning gap-2">
+    <section id="contact" class="py-24 bg-neutral relative overflow-hidden">
+        <div class="absolute -left-20 -bottom-20 w-80 h-80 bg-warning/10 rounded-full blur-3xl"></div>
+
+        <div class="container mx-auto px-4 text-center relative z-10 reveal">
+            <h2 class="text-4xl font-bold mb-10 text-white">Let's Work Together</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto mb-12">
+                <div class="bg-base-100/50 p-8 rounded-2xl hover:bg-base-100 transition duration-300 border border-white/5 group">
+                    <div class="w-16 h-16 bg-warning/20 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-warning transition">
+                        <i class="fas fa-phone text-warning text-2xl group-hover:text-black transition"></i>
+                    </div>
+                    <p class="text-2xl font-bold text-white">01818469237</p>
+                    <p class="text-sm text-gray-400 mt-2">Available 9AM - 8PM</p>
+                </div>
+                <div class="bg-base-100/50 p-8 rounded-2xl hover:bg-base-100 transition duration-300 border border-white/5 group">
+                    <div class="w-16 h-16 bg-warning/20 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-warning transition">
+                        <i class="fas fa-envelope text-warning text-2xl group-hover:text-black transition"></i>
+                    </div>
+                    <p class="text-xl md:text-2xl font-bold text-white break-all">jarif0012@gmail.com</p>
+                    <p class="text-sm text-gray-400 mt-2">Drop a message anytime</p>
+                </div>
+            </div>
+            
+            <div class="flex flex-wrap justify-center gap-4 md:gap-6">
+                <a href="https://www.facebook.com/" target="_blank" class="btn btn-outline btn-warning gap-2 px-8 rounded-full">
                     <i class="fab fa-facebook"></i> Facebook
                 </a>
-                <a href="#" class="btn btn-outline btn-warning gap-2">
-                    <i class="fab fa-instagram"></i> Instagram
+                <a href="https://www.linkedin.com/in/mohammed-motammim-hossain-jarif" target="_blank" class="btn btn-outline btn-warning gap-2 px-8 rounded-full">
+                    <i class="fab fa-linkedin"></i> LinkedIn
                 </a>
-                <a href="mailto:jarif@example.com" class="btn btn-outline btn-warning gap-2">
-                    <i class="fas fa-envelope"></i> Email Me
+                <a href="mailto:jarif0012@gmail.com" class="btn btn-warning gap-2 text-black px-8 rounded-full shadow-[0_0_20px_rgba(250,187,0,0.3)] hover:shadow-[0_0_30px_rgba(250,187,0,0.6)] border-none">
+                    <i class="fas fa-paper-plane"></i> Hire Me
                 </a>
             </div>
-            <p class="mt-8 text-gray-500">Based in Chattogram, Bangladesh.</p>
+            
+            <div class="mt-12 flex items-center justify-center gap-2 text-gray-500">
+                <i class="fas fa-map-marker-alt text-warning"></i>
+                <span>Borodighirpar, Chittagong</span>
+            </div>
         </div>
     </section>
 
-    <footer class="footer footer-center p-4 bg-base-300 text-base-content">
+    <footer class="footer footer-center p-10 bg-black text-base-content border-t border-white/10">
         <aside>
-            <p>Copyright © 2025 - All right reserved by Mohammed Motammim Hossain Jarif</p>
-            <p class="text-xs">Developed with ❤️ by Tonmoy</p>
+            <p class="font-bold text-lg text-white">
+                Mohammed Motammim Hossain Jarif <br/>
+                <span class="text-warning text-sm font-normal">Capturing moments that matter</span>
+            </p> 
+            <p class="text-xs text-gray-500 mt-2">Copyright © 2025 - All right reserved</p>
+            <p class="text-xs text-gray-600">Developed with ❤️ by Tonmoy</p>
         </aside>
     </footer>
 
-    <dialog id="img_modal" class="modal">
-        <div class="modal-box w-11/12 max-w-5xl bg-black p-0 overflow-hidden relative">
+    <button id="backToTop" class="btn btn-warning btn-circle fixed bottom-8 right-8 z-50 shadow-lg border-2 border-black/20" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+        <i class="fas fa-arrow-up text-black text-xl"></i>
+    </button>
+
+    <dialog id="img_modal" class="modal backdrop-blur-sm">
+        <div class="modal-box w-11/12 max-w-6xl bg-black/95 p-1 overflow-hidden relative border border-white/10 rounded-xl">
             <form method="dialog">
-                <button class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2 text-white bg-black/50 hover:bg-red-500 z-10">✕</button>
+                <button class="btn btn-sm btn-circle btn-ghost absolute right-4 top-4 text-white bg-black/50 hover:bg-red-500 z-50">✕</button>
             </form>
-            <img id="modal_img_src" src="" class="w-full h-auto max-h-[85vh] object-contain mx-auto" alt="Full view">
+            <img id="modal_img_src" src="" class="w-full h-auto max-h-[85vh] object-contain mx-auto rounded" alt="Full view">
         </div>
         <form method="dialog" class="modal-backdrop">
             <button>close</button>
@@ -210,17 +385,37 @@
     </dialog>
 
     <script>
-        // Simple script to handle image click and open modal
+        // Image Modal Script
         function openModal(element) {
             const modal = document.getElementById('img_modal');
             const modalImg = document.getElementById('modal_img_src');
-            
-            // Set the source of the modal image to the clicked image source
             modalImg.src = element.src;
-            
-            // Show the modal
             modal.showModal();
         }
+
+        // Scroll Reveal Animation Script
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+            
+            // Back to Top Button Logic
+            var backToTopBtn = document.getElementById('backToTop');
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.add('show');
+            } else {
+                backToTopBtn.classList.remove('show');
+            }
+        }
+        
+        window.addEventListener("scroll", reveal);
+        reveal(); // Trigger once on load
     </script>
 </body>
 </html>
